@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Nomophobia Prediction</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="navbar">
+    <a href="/behavioural">Behavioural Features</a>
+    <a href="/nomophobia">Nomophobia Features</a>
+    <a href="/combined">Combined Features</a>
+</div>
+
+<div class="container">
+
+    <h1>Nomophobia Questionnaire</h1>
+
+    <form method="POST">
+
+    <label>NQ1 - Would feel bad if unable to access information anytime via smartphone</label>
+    <select name="nq1" required>
+        <option value="1">Strongly Disagree</option>
+        <option value="2">Disagree</option>
+        <option value="3">Slightly Disagree</option>
+        <option value="4">Neutral</option>
+        <option value="5">Slightly Agree</option>
+        <option value="6">Agree</option>
+        <option value="7">Strongly Agree</option>
+    </select>
+
+    <label>NQ2 - Would be annoyed if unable to check information on smartphone when desired</label>
+    <select name="nq2" required>
+        <option value="1">Strongly Disagree</option>
+        <option value="2">Disagree</option>
+        <option value="3">Slightly Disagree</option>
+        <option value="4">Neutral</option>
+        <option value="5">Slightly Agree</option>
+        <option value="6">Agree</option>
+        <option value="7">Strongly Agree</option>
+    </select>
+
+    <label>NQ3 - Would feel nervous if unable to access news via smartphone</label>
+    <select name="nq3" required>
+        <option value="1">Strongly Disagree</option>
+        <option value="2">Disagree</option>
+        <option value="3">Slightly Disagree</option>
+        <option value="4">Neutral</option>
+        <option value="5">Slightly Agree</option>
+        <option value="6">Agree</option>
+        <option value="7">Strongly Agree</option>
+    </select>
+
+    <label>NQ4 - Would be bothered if unable to use smartphone/apps at will</label>
+    <select name="nq4" required>
+        <option value="1">Strongly Disagree</option>
+        <option value="2">Disagree</option>
+        <option value="3">Slightly Disagree</option>
+        <option value="4">Neutral</option>
+        <option value="5">Slightly Agree</option>
+        <option value="6">Agree</option>
+        <option value="7">Strongly Agree</option>
+    </select>
+
+    <label>NQ5 - Would feel afraid if smartphone battery runs out</label>
+    <select name="nq5" required>
+        <option value="1">Strongly Disagree</option>
+        <option value="2">Disagree</option>
+        <option value="3">Slightly Disagree</option>
+        <option value="4">Neutral</option>
+        <option value="5">Slightly Agree</option>
+        <option value="6">Agree</option>
+        <option value="7">Strongly Agree</option>
+    </select>
+
+    <label>NQ6 - Would feel discomfort if about to run out of credit or reach spending limit</label>
+    <select name="nq6" required>
+        <option value="1">Strongly Disagree</option>
+        <option value="2">Disagree</option>
+        <option value="3">Slightly Disagree</option>
+        <option value="4">Neutral</option>
+        <option value="5">Slightly Agree</option>
+        <option value="6">Agree</option>
+        <option value="7">Strongly Agree</option>
+    </select>
+
+    <label>NQ7 - Would keep checking for signal if data connection lost</label>
+    <select name="nq7" required>
+        <option value="1">Strongly Disagree</option>
+        <option value="2">Disagree</option>
+        <option value="3">Slightly Disagree</option>
+        <option value="4">Neutral</option>
+        <option value="5">Slightly Agree</option>
+        <option value="6">Agree</option>
+        <option value="7">Strongly Agree</option>
+    </select>
+
+    <label>NQ8 - Would fear being stranded without smartphone</label>
+    <select name="nq8" required>
+        <option value="1">Strongly Disagree</option>
+        <option value="2">Disagree</option>
+        <option value="3">Slightly Disagree</option>
+        <option value="4">Neutral</option>
+        <option value="5">Slightly Agree</option>
+        <option value="6">Agree</option>
+        <option value="7">Strongly Agree</option>
+    </select>
+
+    <label>NQ9 - Would feel the urge to check smartphone if unable to do so</label>
+    <select name="nq9" required>
+        <option value="1">Strongly Disagree</option>
+        <option value="2">Disagree</option>
+        <option value="3">Slightly Disagree</option>
+        <option value="4">Neutral</option>
+        <option value="5">Slightly Agree</option>
+        <option value="6">Agree</option>
+        <option value="7">Strongly Agree</option>
+    </select>
+
+    <label>NQ10 - Would feel uneasy if unable to communicate with family/friends instantly</label>
+    <select name="nq10" required>
+        <option value="1">Strongly Disagree</option>
+        <option value="2">Disagree</option>
+        <option value="3">Slightly Disagree</option>
+        <option value="4">Neutral</option>
+        <option value="5">Slightly Agree</option>
+        <option value="6">Agree</option>
+        <option value="7">Strongly Agree</option>
+    </select>
+
+    <label>NQ11 - Would worry if family/friends couldn't contact them</label>
+    <select name="nq11" required>
+        <option value="1">Strongly Disagree</option>
+        <option value="2">Disagree</option>
+        <option value="3">Slightly Disagree</option>
+        <option value="4">Neutral</option>
+        <option value="5">Slightly Agree</option>
+        <option value="6">Agree</option>
+        <option value="7">Strongly Agree</option>
+    </select>
+
+    <label>NQ12 - Would feel nervous if unable to receive calls/texts</label>
+    <select name="nq12" required>
+        <option value="1">Strongly Disagree</option>
+        <option value="2">Disagree</option>
+        <option value="3">Slightly Disagree</option>
+        <option value="4">Neutral</option>
+        <option value="5">Slightly Agree</option>
+        <option value="6">Agree</option>
+        <option value="7">Strongly Agree</option>
+    </select>
+
+    <label>NQ13 - Would feel uneasy if not in contact with family/friends</label>
+    <select name="nq13" required>
+        <option value="1">Strongly Disagree</option>
+        <option value="2">Disagree</option>
+        <option value="3">Slightly Disagree</option>
+        <option value="4">Neutral</option>
+        <option value="5">Slightly Agree</option>
+        <option value="6">Agree</option>
+        <option value="7">Strongly Agree</option>
+    </select>
+
+    <label>NQ14 - Would feel nervous if unsure whether someone tried to contact them</label>
+    <select name="nq14" required>
+        <option value="1">Strongly Disagree</option>
+        <option value="2">Disagree</option>
+        <option value="3">Slightly Disagree</option>
+        <option value="4">Neutral</option>
+        <option value="5">Slightly Agree</option>
+        <option value="6">Agree</option>
+        <option value="7">Strongly Agree</option>
+    </select>
+
+    <label>NQ15 - Would feel uneasy if not constantly in touch with family/friends</label>
+    <select name="nq15" required>
+        <option value="1">Strongly Disagree</option>
+        <option value="2">Disagree</option>
+        <option value="3">Slightly Disagree</option>
+        <option value="4">Neutral</option>
+        <option value="5">Slightly Agree</option>
+        <option value="6">Agree</option>
+        <option value="7">Strongly Agree</option>
+    </select>
+
+    <label>NQ16 - Would feel nervous if disconnected from online identity</label>
+    <select name="nq16" required>
+        <option value="1">Strongly Disagree</option>
+        <option value="2">Disagree</option>
+        <option value="3">Slightly Disagree</option>
+        <option value="4">Neutral</option>
+        <option value="5">Slightly Agree</option>
+        <option value="6">Agree</option>
+        <option value="7">Strongly Agree</option>
+    </select>
+
+    <label>NQ17 - Would feel bad if unable to stay updated with news/social media</label>
+    <select name="nq17" required>
+        <option value="1">Strongly Disagree</option>
+        <option value="2">Disagree</option>
+        <option value="3">Slightly Disagree</option>
+        <option value="4">Neutral</option>
+        <option value="5">Slightly Agree</option>
+        <option value="6">Agree</option>
+        <option value="7">Strongly Agree</option>
+    </select>
+
+    <label>NQ18 -Would feel uncomfortable if unable to check online notifications</label>
+    <select name="nq18" required>
+        <option value="1">Strongly Disagree</option>
+        <option value="2">Disagree</option>
+        <option value="3">Slightly Disagree</option>
+        <option value="4">Neutral</option>
+        <option value="5">Slightly Agree</option>
+        <option value="6">Agree</option>
+        <option value="7">Strongly Agree</option>
+    </select>
+
+    <label>NQ19 - Would feel stressed if unable to check email </label>
+    <select name="nq19" required>
+        <option value="1">Strongly Disagree</option>
+        <option value="2">Disagree</option>
+        <option value="3">Slightly Disagree</option>
+        <option value="4">Neutral</option>
+        <option value="5">Slightly Agree</option>
+        <option value="6">Agree</option>
+        <option value="7">Strongly Agree</option>
+    </select>
+
+    <label>NQ20 - Would feel strange not knowing what to do without smartphone</label>
+    <select name="nq20" required>
+        <option value="1">Strongly Disagree</option>
+        <option value="2">Disagree</option>
+        <option value="3">Slightly Disagree</option>
+        <option value="4">Neutral</option>
+        <option value="5">Slightly Agree</option>
+        <option value="6">Agree</option>
+        <option value="7">Strongly Agree</option>
+    </select>
+
+        <button type="submit">
+            Calculate Nomophobia Score
+        </button>
+
+    </form>
+
+    {% if result %}
+
+    <div class="result">
+
+        <h2>Prediction Results</h2>
+
+        <p>
+            <strong>Total Score:</strong>
+            {{ result.score }}
+        </p>
+
+        <p>
+            <strong>Nomophobia Level:</strong>
+            {{ result.level }}
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+
+</html>

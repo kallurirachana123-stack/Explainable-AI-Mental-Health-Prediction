@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Combined Features Prediction</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="navbar">
+    <a href="/behavioural">Behavioural Features</a>
+    <a href="/nomophobia">Nomophobia Features</a>
+    <a href="/combined">Combined Features</a>
+</div>
+
+<div class="container">
+
+    <h1>Combined Features Prediction</h1>
+
+    {% if result %}
+
+    <div class="result">
+
+        <h2>Combined Prediction Results</h2>
+
+        <hr>
+
+        <p>
+            <strong>Anxiety Score :</strong>
+            {{ result.anxiety_score }}
+        </p>
+
+        <p>
+            <strong>Anxiety Severity :</strong>
+            {{ result.anxiety }}
+        </p>
+
+        <hr>
+
+        <p>
+            <strong>Depression Score :</strong>
+            {{ result.depression_score }}
+        </p>
+
+        <p>
+            <strong>Depression Severity :</strong>
+            {{ result.depression }}
+        </p>
+
+        <hr>
+
+        <p>
+            <strong>Sleep Quality Score :</strong>
+            {{ result.sleep_quality_score }}
+        </p>
+
+        <p>
+            <strong>Sleep Quality :</strong>
+            {{ result.sleep }}
+        </p>
+
+        <hr>
+
+        <p>
+            <strong>Nomophobia Score :</strong>
+            {{ result.nomophobia_score }}
+        </p>
+
+        <p>
+            <strong>Nomophobia Level :</strong>
+            {{ result.nomophobia }}
+        </p>
+
+        <hr>
+
+        <h3>Top Factors Influencing the Prediction</h3>
+
+        <ul>
+        {% for factor in result.combined_explanation %}
+            <li>{{ factor }}</li>
+        {% endfor %}
+        </ul>
+
+    </div>
+
+    {% else %}
+
+    <div class="result">
+
+        <h2>No Data Available</h2>
+
+        <p>
+            Please complete the Behavioural Features and Nomophobia questionnaires first.
+        </p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

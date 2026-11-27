@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Behavioural Features Prediction</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <div class="navbar">
+        <a href="/behavioural">Behavioural Features</a>
+        <a href="/nomophobia">Nomophobia Features</a>
+        <a href="/combined">Combined Features</a>
+    </div>
+
+    <div class="container">
+
+        <h1>Behavioural Features Prediction</h1>
+
+        {% if error %}
+        <div style="
+            background:#ffdddd;
+            color:red;
+            padding:10px;
+            margin-bottom:15px;
+            border-radius:5px;
+        ">
+            {{ error }}
+        </div>
+        {% endif %}
+        <form method="POST">
+
+            <label>Age</label>
+            <input type="number" name="age" required>
+
+            <label>Gender</label>
+            <select name="gender">
+                <option value="0">Male</option>
+                <option value="1">Female</option>
+            </select>
+
+            <label>CGPA</label>
+            <input type="number" step="0.01" name="cgpa" required>
+
+            <label>Phone Usage Hours</label>
+            <input type="number" name="phone_usage" required>
+
+            <label>Internet Usage Hours</label>
+            <input type="number" name="internet_usage" required>
+            <hr>
+            <h2>Anxiety Questionnaire</h2>
+
+            <label>1. Sudden fright without reason</label>
+
+            <select name="aq1" required>
+                <option value="1">Never</option>
+                <option value="2">Sometimes</option>
+                <option value="3">Often</option>
+                <option value="4">Always</option>
+            </select>
+            <label>2. Feeling afraid</label>
+
+            <select name="aq2" required>
+                <option value="1">Never</option>
+                <option value="2">Sometimes</option>
+                <option value="3">Often</option>
+                <option value="4">Always</option>
+            </select>
+
+            <label>3. Fainting ,dizziness , or feeling weak</label>
+
+            <select name="aq3" required>
+                <option value="1">Never</option>
+                <option value="2">Sometimes</option>
+                <option value="3">Often</option>
+                <option value="4">Always</option>
+            </select>
+            <label>4. Nervousness or inner restlessness</label>
+
+            <select name="aq4" required>
+                <option value="1">Never</option>
+                <option value="2">Sometimes</option>
+                <option value="3">Often</option>
+                <option value="4">Always</option>
+            </select>
+            <label>5. Heart beating faster than usual</label>
+
+            <select name="aq5" required>
+                <option value="1">Never</option>
+                <option value="2">Sometimes</option>
+                <option value="3">Often</option>
+                <option value="4">Always</option>
+            </select>
+            <label>6. Trembling</label>
+
+            <select name="aq6" required>
+                <option value="1">Never</option>
+                <option value="2">Sometimes</option>
+                <option value="3">Often</option>
+                <option value="4">Always</option>
+            </select>
+            <label>7. Feeling tense or trapped</label>
+
+            <select name="aq7" required>
+                <option value="1">Never</option>
+                <option value="2">Sometimes</option>
+                <option value="3">Often</option>
+                <option value="4">Always</option>
+            </select>
+            <label>8. Headache</label>
+
+            <select name="aq8" required>
+                <option value="1">Never</option>
+                <option value="2">Sometimes</option>
+                <option value="3">Often</option>
+                <option value="4">Always</option>
+            </select>
+            <label>9. Periods or terror or panic</label>
+
+            <select name="aq9" required>
+                <option value="1">Never</option>
+                <option value="2">Sometimes</option>
+                <option value="3">Often</option>
+                <option value="4">Always</option>
+            </select>
+            <label>10. Restlessness or inability to relax</label>
+
+            <select name="aq10" required>
+                <option value="1">Never</option>
+                <option value="2">Sometimes</option>
+                <option value="3">Often</option>
+                <option value="4">Always</option>
+            </select>
+            <hr>
+
+            <h2>Depression Questionnaire</h2>
+
+            <label>1. Lack of energy or slowness</label>
+
+            <select name="dq1" required>
+                <option value="1">Never</option>
+                <option value="2">Sometimes</option>
+                <option value="3">Often</option>
+                <option value="4">Always</option>
+            </select>
+            <label>2. Persistent guilt or remorse</label>
+
+            <select name="dq2" required>
+                <option value="1">Never</option>
+                <option value="2">Sometimes</option>
+                <option value="3">Often</option>
+                <option value="4">Always</option>
+            </select>
+            <label>3.Cries easily</label>
+
+            <select name="dq3" required>
+                <option value="1">Never</option>
+                <option value="2">Sometimes</option>
+                <option value="3">Often</option>
+                <option value="4">Always</option>
+            </select>
+            <label>4. Loss of sexual interest or pleasure</label>
+
+            <select name="dq4" required>
+                <option value="1">Never</option>
+                <option value="2">Sometimes</option>
+                <option value="3">Often</option>
+                <option value="4">Always</option>
+            </select>
+            <label>5. Loss of appetite</label>
+
+            <select name="dq5" required>
+                <option value="1">Never</option>
+                <option value="2">Sometimes</option>
+                <option value="3">Often</option>
+                <option value="4">Always</option>
+            </select>
+            <label>6. Trouble falling asleep or staying asleep</label>
+
+            <select name="dq6" required>
+                <option value="1">Never</option>
+                <option value="2">Sometimes</option>
+                <option value="3">Often</option>
+                <option value="4">Always</option>
+            </select>
+            <label>7. Hopelessness about the future</label>
+
+            <select name="dq7" required>
+                <option value="1">Never</option>
+                <option value="2">Sometimes</option>
+                <option value="3">Often</option>
+                <option value="4">Always</option>
+            </select>
+            <label>8. Feeling Sad</label>
+
+            <select name="dq8" required>
+                <option value="1">Never</option>
+                <option value="2">Sometimes</option>
+                <option value="3">Often</option>
+                <option value="4">Always</option>
+            </select>
+            <label>9. Feeling lonely</label>
+
+            <select name="dq9_lonely" required>
+                <option value="1">Never</option>
+                <option value="2">Sometimes</option>
+                <option value="3">Often</option>
+                <option value="4">Always</option>
+            </select>
+            <label>10. Suicidal thoughts</label>
+
+            <select name="dq10" required>
+                <option value="1">Never</option>
+                <option value="2">Sometimes</option>
+                <option value="3">Often</option>
+                <option value="4">Always</option>
+            </select>
+            <label>11. Feeling trapped or imprisoned</label>
+
+            <select name="dq11" required>
+                <option value="1">Never</option>
+                <option value="2">Sometimes</option>
+                <option value="3">Often</option>
+                <option value="4">Always</option>
+            </select>
+            <label>12. Excessive worrying</label>
+
+            <select name="dq12_worrying" required>
+                <option value="1">Never</option>
+                <option value="2">Sometimes</option>
+                <option value="3">Often</option>
+                <option value="4">Always</option>
+            </select>
+            <label>13. Lack of interest in activities</label>
+
+            <select name="dq13" required>
+                <option value="1">Never</option>
+                <option value="2">Sometimes</option>
+                <option value="3">Often</option>
+                <option value="4">Always</option>
+            </select>
+            <label>14. Everything feels too effortful</label>
+
+            <select name="dq14" required>
+                <option value="1">Never</option>
+                <option value="2">Sometimes</option>
+                <option value="3">Often</option>
+                <option value="4">Always</option>
+            </select>
+            <label>15. Feeling worthless</label>
+
+            <select name="dq15" required>
+                <option value="1">Never</option>
+                <option value="2">Sometimes</option>
+                <option value="3">Often</option>
+                <option value="4">Always</option>
+            </select>
+            <hr>
+
+            <h2>Sleep Questionnaire</h2>
+            <label>1. Usual Bed Time(last 4 weeks)</label>
+
+            <input
+            type="time"
+            name="sq1"
+            required>
+            <label>2. Time minutes to Fall Asleep at night</label>
+
+            <input
+            type="number"
+            name="sq2"
+            required>
+            <label>3. Usual wake Up Time(last 4 weeks)</label>
+
+            <input
+            type="time"
+            name="sq3"
+            required>
+            <label>4. Sleep Hours</label>
+
+            <input 
+            type="number" 
+            name="sleep_hours" 
+            required>
+            <label>5a. Trouble falling asleep within 30 minutes</label>
+
+            <select name="sq5a">
+
+            <option value="1">Never</option>
+            <option value="2">Sometimes</option>
+            <option value="3">Often</option>
+            <option value="4">Always</option>
+
+            </select>
+            <label>5b. Waking up during night or early morning</label>
+
+            <select name="sq5b">
+
+            <option value="1">Never</option>
+            <option value="2">Sometimes</option>
+            <option value="3">Often</option>
+            <option value="4">Always</option>
+
+            </select>
+            <label>5c. Waking early to use the bathroom</label>
+
+            <select name="sq5c">
+
+            <option value="1">Never</option>
+            <option value="2">Sometimes</option>
+            <option value="3">Often</option>
+            <option value="4">Always</option>
+
+            </select>
+            <label>5d. Difficulty breathing during sleep</label>
+
+            <select name="sq5d">
+
+            <option value="1">Never</option>
+            <option value="2">Sometimes</option>
+            <option value="3">Often</option>
+            <option value="4">Always</option>
+
+            </select>
+            <label>5e.Loud coughing or snoring</label>
+
+            <select name="sq5e">
+
+            <option value="1">Never</option>
+            <option value="2">Sometimes</option>
+            <option value="3">Often</option>
+            <option value="4">Always</option>
+
+            </select>
+            <label>5f. Feeling cold during sleep</label>
+
+            <select name="sq5f">
+
+            <option value="1">Never</option>
+            <option value="2">Sometimes</option>
+            <option value="3">Often</option>
+            <option value="4">Always</option>
+
+            </select>
+            <label>5g. Feeling too hot during sleep</label>
+
+            <select name="sq5g">
+
+            <option value="1">Never</option>
+            <option value="2">Sometimes</option>
+            <option value="3">Often</option>
+            <option value="4">Always</option>
+
+            </select>
+            <label>5h. Nightmares or bad dreams</label>
+
+            <select name="sq5h">
+
+            <option value="1">Never</option>
+            <option value="2">Sometimes</option>
+            <option value="3">Often</option>
+            <option value="4">Always</option>
+
+            </select>
+            <label>5i. Other sleep disturbances</label>
+
+            <select name="sq5i">
+
+            <option value="1">Never</option>
+            <option value="2">Sometimes</option>
+            <option value="3">Often</option>
+            <option value="4">Always</option>
+
+            </select>
+            <label>5j. Other reason for trouble sleeping</label>
+
+            <select name="sq5j" required>
+                <option value="1">Never</option>
+                <option value="2">Sometimes</option>
+                <option value="3">Often</option>
+                <option value="4">Always</option>
+            </select>
+            <label>6. Frequency of taking sleep medication</label>
+
+            <select name="sq6">
+
+            <option value="1">Never</option>
+            <option value="2">Sometimes</option>
+            <option value="3">Often</option>
+            <option value="4">Always</option>
+
+            </select>
+            <label>7. Daytime sleepiness during activities</label>
+
+            <select name="sq7">
+
+            <option value="1">Never</option>
+            <option value="2">Sometimes</option>
+            <option value="3">Often</option>
+            <option value="4">Always</option>
+
+            </select>
+            <label>8. Difficulty staying motivated for tasks</label>
+
+            <select name="sq8">
+
+            <option value="1">Never</option>
+            <option value="2">Sometimes</option>
+            <option value="3">Often</option>
+            <option value="4">Always</option>
+
+            </select>
+            <label>9. Self-rated sleep quality</label>
+
+            <select name="sq9" required>
+
+            <option value="1">Very Good</option>
+            <option value="2">Fairly Good</option>
+            <option value="3">Fairly Bad</option>
+            <option value="4">Very Bad</option>
+
+            </select>
+                        
+            <button type="submit">
+                Predict
+            </button>
+
+        </form>
+
+        {% if result %}
+
+        <div class="result">
+
+        <h2>Questionnaire Results</h2>
+
+        <p>
+
+        <strong>Anxiety Score :</strong>
+
+        {{ result.anxiety_score }}
+
+        </p>
+
+        <p>
+
+        <strong>Anxiety Severity :</strong>
+
+        {{ result.anxiety }}
+
+        </p>
+
+        <hr>
+
+        <p>
+
+        <strong>Depression Score :</strong>
+
+        {{ result.depression_score }}
+
+        </p>
+
+        <p>
+
+        <strong>Depression Severity :</strong>
+
+        {{ result.depression }}
+
+        </p>
+
+        <hr>
+
+        <p>
+
+        <strong>Sleep Quality Score :</strong>
+
+        {{ result.sleep_quality_score }}
+
+        </p>
+
+        <p>
+
+        <strong>Sleep Quality :</strong>
+
+        {{ result.sleep }}
+
+        </p>
+
+        </div>
+
+        {% endif %}
+
+    
+        </div>
+
+    </div>
+
+</body>
+
+</html>
